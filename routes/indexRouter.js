@@ -1,27 +1,27 @@
 const { Router } = require("express");
 
-const router = Router();
+const indexRouter = Router();
+const path = require("node:path");
 
-router.get("/", (req, res) => {
-  res.sendFile("./views/index.html", { root: __dirname });
+indexRouter.get("/", (req, res) => {
+  res.sendFile("index.html", { root: path.join(__dirname, "../views/"), });
 });
 
-router.get("/about", (req, res) => {
-  res.sendFile("./views/about.html", { root: __dirname });
+indexRouter.get("/about", (req, res) => {
+  res.sendFile("about.html", { root: path.join(__dirname, "../views/"), });
 });
 
-router.get("/contact", (req, res) => {
-  res.sendFile("./views/contact-me.html", { root: __dirname });
-});
+indexRouter.get("/contact", (req, res) => {
+  res.sendFile("contact-me.html", { root: path.join(__dirname, "../views/"), });});
 
 // redirects with a 304 status code if the requested URL is moved
-router.get("/about-us", (req, res) => {
+indexRouter.get("/about-us", (req, res) => {
   res.redirect("/about");
 });
 
 // redirects with a 404 page if no route is found for the requested URL
-router.use((req, res) => {
-  res.status(404).sendFile("./views/404.html", { root: __dirname });
-});
+// indexRouter.use((req, res) => {
+//   res.status(404).sendFile("../views/404.html", { root: __dirname });
+// });
 
-module.exports = router;
+module.exports = indexRouter;
