@@ -19,9 +19,4 @@ indexRouter.get("/about-us", (req, res) => {
   res.redirect("/about");
 });
 
-// redirects with a 404 page if no route is found for the requested URL
-// indexRouter.use((req, res) => {
-//   res.status(404).sendFile("../views/404.html", { root: __dirname });
-// });
-
 module.exports = indexRouter;
