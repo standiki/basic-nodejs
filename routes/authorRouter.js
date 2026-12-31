@@ -1,14 +1,13 @@
 const { Router } = require("express");
 
-const jobAuthorRouter = Router();
+const { getAuthorById } = require("../controller/authorController");
 
-jobAuthorRouter.get("/", (req, res) => {
+const authorRouter = Router();
+
+authorRouter.get("/", (req, res) => {
   res.send("All authors");
 })
 
-jobAuthorRouter.get("/:authorId", (req, res) => {
-  const { authorId } = req.params;
-  res.send(`Author Id for this job is: ${authorId}`);
-})
+authorRouter.get("/:authorId", getAuthorById);
 
-module.exports = jobAuthorRouter;
+module.exports = authorRouter;

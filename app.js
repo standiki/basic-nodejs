@@ -5,11 +5,11 @@ const app = express();
 
 const jobRouter = require("./routes/jobRouter.js");
 const indexRouter = require("./routes/indexRouter");
-const jobAuthorRouter = require("./routes/authorRouter");
+const authorRouter = require("./routes/authorRouter");
 
 app.use("/", indexRouter);
 app.use("/jobs", jobRouter);
-app.use("/jobAuthor", jobAuthorRouter);
+app.use("/authors", authorRouter);
 
 
 app.use((req, res) => {
