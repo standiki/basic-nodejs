@@ -1,4 +1,5 @@
 const db = require("../db");
+const NotFoundError = require("../errors/NotFoundError");
 
 async function getAuthorById(req, res) {
   const { authorId } = req.params
@@ -6,7 +7,7 @@ async function getAuthorById(req, res) {
   const author = await db.getAuthorById(Number(authorId));
 
   if (!author) {
-    res.status(404).send("Author not found");
+    throw new NotFoundError("Author not found");
   }
 
   res.send(`Author Name: ${author.name}`);
